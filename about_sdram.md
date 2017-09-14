@@ -24,7 +24,7 @@ I'm certainly not the first one to design an SDRAM controller in VHDL to run on 
 
 #### Finite State Machine
 
-At the heart of the SDRAM controller is a Finite State Machine, or FSM. As always, before I started writing VHDL, I created a diagram in order to more easily translate my ideas to code. This is the 2nd (current) revision of the SDRAM state machine used to drive the controller. The green states indicate states in which data is being transferred (read/written) ![SDRAM FSM](sdramfsm2.png)
+At the heart of the SDRAM controller is a Finite State Machine, or FSM. As always, before I started writing VHDL, I created a diagram in order to more easily translate my ideas to code. This is the 2nd (current) revision of the SDRAM state machine used to drive the controller. The states with a dashed border indicate states in which data is being transferred (read/written) ![SDRAM FSM](sdramfsm2.png)
 There are a lot of different states in this diagram because when I designed it, I wanted the logic for transitioning between states to be very simple and only require a few timers.
 First, the SDRAM is initialized (blue states). The datasheet for the SDRAM chip specifies a 200us startup where all control signals must be held constant. This is achieved by using a counter that counts from 200,000 / Tck to 0 where Tck is the period of the clock (ns). The rest of the delays are implemented the same way.
 The loopback state transitions labeled trp, tmrd, trp, etc. are timing constraints specified in the SDRAM datasheet.
